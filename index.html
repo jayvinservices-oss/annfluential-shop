@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop my buys · Annfluential</title>
+<meta name="description" content="Things Annfluential bought with her own money and actually uses: home, beauty, office outfits and little luxuries.">
+<meta property="og:title" content="Shop my buys · Annfluential">
+<meta property="og:description" content="Things I bought with my own money and actually use.">
+<meta property="og:image" content="fit/ann-monaco-burgundy-set.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fcf1f4;--card:#fffafb;--ink:#3b2431;--muted:#86667a;--line:#f2d6df;--rose:#e9a8bc;--deep:#c2557c;--blush:#f8dfe7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.top{background:linear-gradient(180deg,#f6c9d7 0%,#fbe3ea 70%,var(--bg) 100%);padding:40px max(5vw,18px) 18px;text-align:center}
+.mono{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:#fffafb;border:2px solid var(--deep);display:grid;place-items:center;font:italic 600 44px/1 "Cormorant Garamond",Georgia,serif;color:var(--deep);box-shadow:0 6px 20px rgba(194,85,124,.18)}
+.who{margin:0;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:var(--deep)}
+.top h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(40px,10vw,56px);line-height:1;margin:6px 0 8px}
+.top p.tag{margin:0 auto;max-width:32ch;color:var(--muted)}
+main{max-width:560px;margin:0 auto;padding:6px max(4vw,14px) 40px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;margin:0 -2px;position:sticky;top:0;background:var(--bg);z-index:2;scrollbar-width:none}
+.chips a{flex:none;font-size:13px;font-weight:600;color:var(--deep);text-decoration:none;background:#fffafb;border:1px solid var(--rose);border-radius:999px;padding:6px 13px}
+.chips a:focus-visible,.chips a:hover{background:var(--blush);outline:none}
+.hero{display:grid;gap:10px;margin:8px 0 6px}
+.feat{display:block;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--rose);border-radius:20px;padding:18px 18px 16px;box-shadow:0 8px 24px rgba(194,85,124,.10)}
+.feat small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--deep)}
+.feat b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:25px;line-height:1.1;margin:4px 0 4px}
+.feat span{display:block;color:var(--muted);font-size:14px}
+.feat i{display:inline-block;margin-top:12px;font-style:normal;font-weight:600;font-size:14px;color:#fff;background:var(--deep);border-radius:999px;padding:9px 20px}
+.feat:first-child i{animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(194,85,124,.45)}50%{box-shadow:0 0 0 9px rgba(194,85,124,0)}}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:29px;line-height:1.1;margin:30px 0 2px;scroll-margin-top:60px}
+.note{color:var(--muted);font-size:14.5px;margin:0 0 10px;font-style:italic}
+.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:8px;text-decoration:none;color:inherit;min-height:64px;transition:border-color .15s,transform .15s}
+.item:hover,.item:focus-visible{border-color:var(--deep);outline:none;transform:translateY(-1px)}
+.item div{flex:1}
+.item b{display:block;font-weight:600;font-size:15.5px;line-height:1.3}
+.item span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.item i{font-style:normal;flex:none;font-size:13px;font-weight:600;color:var(--deep);background:var(--blush);border-radius:999px;padding:7px 13px;white-space:nowrap}
+.fit{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;margin-top:12px;transition:border-color .15s,transform .15s}
+.fit:hover,.fit:focus-visible{border-color:var(--deep);outline:none;transform:translateY(-1px)}
+.pics{display:grid;grid-template-columns:3fr 2fr;gap:2px;background:var(--line)}
+.pics img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--blush)}
+.pics figure{margin:0;position:relative}
+.pics figure+figure img{height:100%;aspect-ratio:auto}
+.pics figcaption{position:absolute;left:8px;bottom:8px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,250,251,.92);color:var(--deep);border-radius:999px;padding:3px 9px}
+.fit .body{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.fit .body div{flex:1}
+.fit b{display:block;font-weight:600;font-size:15.5px;line-height:1.3}
+.fit span{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.fit i{font-style:normal;flex:none;font-size:13px;font-weight:600;color:#fff;background:var(--deep);border-radius:999px;padding:8px 14px;white-space:nowrap}
+.thumb{width:52px;height:68px;border-radius:10px;object-fit:cover;flex:none;background:var(--blush)}
+.item div.t{flex:1}
+.disc{margin-top:32px;padding-top:14px;border-top:1px solid var(--rose);color:var(--muted);font-size:13px;text-align:center}
+@media (prefers-reduced-motion:reduce){.item,.fit{transition:none}.feat:first-child i{animation:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="mono" aria-hidden="true">A</div>
+  <p class="who">Annfluential</p>
+  <h1>Shop my buys</h1>
+  <p class="tag">Things I bought with my own money and actually use.</p>
+</header>
+<main id="list"></main>
+<script>
+{
+const T="?tag=annjames07-20",A=a=>"https://www.amazon.ca/dp/"+a+T;
+const S=[
+ ["The cozy corner","My favourite purchases of the year, no contest.",[
+  ["Hisense 65\" Mini-LED Fire TV","I love this TV so much. It looks so cool on the wall.",A("B0GH7B993V")],
+  ["HOMCOM electric fireplace TV stand","The TV and the fireplace in one. This is your sign.",A("B0HLK1GYGB")]]],
+ ["The Apple girl desk","My ecosystem, a little too loved.",[
+  ["Apple iPad 11-inch (A16), 128 GB","My newest Apple addition.",A("B0DZ77GT6V")]]],
+ ["The beauty corner","Where the lipgloss collection lives.",[
+  ["Crest 3D Whitestrips Gentle, 14 treatments","Part of my Sunday reset.",A("B0GFCMJH6G")],
+  ["NuFACE MINI+ microcurrent device","Face toning, Sunday reset.",A("B0BSRGZ1F1")],
+  ["Parissa face and lip wax strips","Quick and painless enough.",A("B08VLCQ74Z")],
+  ["NYX Butter Gloss, Creme Brulee","The simple, easy makeup day.",A("B00BKH9HRE")]]],
+ ["The home that runs itself","It cleans while I am in meetings.",[
+  ["ECOVACS DEEBOT T30e Omni robot vacuum and mop","Self-empties, washes its own mop. My best buy of the year.",A("B0H9XNCWKF")],
+  ["5-tier collapsible storage bins on wheels","Where the clutter goes to behave.",A("B0DNWTZ5Y5")],
+  ["Toilet paper holder with shelf","Small upgrade, big hotel energy.",A("B0F2DQCL7D")],
+  ["Queen pillowcases, 4 pack","Soft, cheap, and they survive the wash.",A("B07RZRH662")]]],
+ ["After 5:01","The evening wind-down.",[
+  ["LAUBESS lash clusters, D curl","DIY lashes that look done.",A("B09YYVHWSL")],
+  ["LAUBESS lash bond, seal and remover kit","The glue that holds through a full workday.",A("B0FHVMRK83")],
+  ["Vaseline Illuminate Me body butter","Glow without trying.",A("B089N6B4ST")],
+  ["Weighted blackout sleep mask","For the nights the brain will not log off.",A("B0DT9CQCBY")]]],
+ ["The kitchen","Coffee at home that tastes like a coffee run.",[
+  ["Matteo's sugar-free coffee syrup","The café vanilla, at home.",A("B0925KRCXL")],
+  ["Matteo's syrup pump","One pump, no sticky bottle.",A("B098HDZN37")],
+  ["Souper Cubes freezer molds","Sunday cooking, weekday dinners.",A("B0D15Q7HJT")]]],
+ ["The desk","Working from home, privately.",[
+  ["Webcam covers, 3 pack","Camera off means camera off.",A("B0GFXHCYT1")]]],
+ ["For the cats","The real managers of this house.",[
+  ["PAWZ Road cactus scratching post","Saves the sofa. Looks cute doing it.",A("B088QKZC5Z")],
+  ["PAWZ Road tall scratching post, 35 in","For the big stretchers.",A("B0D14M4XMP")],
+  ["Silicone pet food mat","No more kibble on the floor.",A("B0CD7NWBZ7")]]],
+ ["On my wishlist","Not mine yet, but they are in my cart.",[
+  ["Stanley Quencher H2.0 tumbler, 40 oz","The office girl water bottle.",A("B0CJZW65R3")],
+  ["Owala FreeSip bottle, 24 oz, Shy Marshmallow","The other office girl water bottle.",A("B085DV8T75")],
+  ["COSRX Advanced Snail 96 Mucin essence, 100 ml","The glass skin one everyone keeps talking about.",A("B00PBX3L7K")],
+  ["Revlon One-Step Volumizer hot air brush","Blowout at home, before the 9 AM.",A("B01HZ5K8UE")],
+  ["Satin heatless curling headband","Curls overnight, no heat damage.",A("B0C9TB6DNQ")]]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const id=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+const F=[["My favourite buy","Hisense 65\" Mini-LED Fire TV","I love this TV so much. It looks so cool on the wall.",A("B0GH7B993V"),"Shop on Amazon"],
+ ["Best buy of the year","ECOVACS DEEBOT T30e Omni robot vacuum","It cleans while I am in meetings. Self-empties, washes its own mop.",A("B0H9XNCWKF"),"Shop on Amazon"],
+ ["The one you all loved","Louis Vuitton Imagination","My favourite perfume.","https://ca.louisvuitton.com/eng-ca/products/Imagination-nvprod7340011v/LP0476","Shop at Louis Vuitton"]];
+let h=`<nav class="chips" aria-label="Sections">`+["Shop my fit",...S.map(x=>x[0]),"Office outfits","Luxury"].map(t=>`<a href="#${id(t)}">${esc(t)}</a>`).join("")+`</nav>`;
+h+=`<div class="hero">`+F.map(([k,b,s2,u,c])=>`<a class="feat" href="${esc(u)}" target="_blank" rel="noopener sponsored"><small>${esc(k)}</small><b>${esc(b)}</b><span>${esc(s2)}</span><i>${esc(c)}</i></a>`).join("")+`</div>`;
+const FN=(p,c)=>"https://www.fashionnova.com/en-ca/products/"+p+"?color="+c+"&a=annfluential",IMG=f=>"fit/fn-"+f+".jpg";
+const FIT=[
+ ["Monaco","fit/ann-monaco-burgundy-set.jpg","Odelia bodysuit maxi skirt set, burgundy","What I wore walking around Monaco.",FN("odelia-bodysuit-maxi-skirt-set","burgundy"),IMG("odelia")],
+ ["Nice","fit/ann-nice-red-jumpsuit.jpg","Lara cut out jumpsuit, red","My promenade fit in Nice.",FN("lara-cut-out-jumpsuit","red"),IMG("lara")],
+ ["Monaco","fit/ann-monaco-burgundy-bag.jpg","Places To Be patent shoulder bag, burgundy","The little bag that matched the whole Monaco look.",FN("places-to-be-faux-patent-leather-shoulder-bag","burgundy"),IMG("bag")],
+ ["Travel day","fit/ann-plane-fleece-set.jpg","On The Go fleece pant set, chocolate","My plane outfit. Comfy and still cute.",FN("on-the-go-fleece-pant-set","chocolate"),IMG("fleece")]];
+h+=`<h2 id="shop-my-fit">Shop my fit</h2><p class="note">Fashion Nova pieces I actually wore. Tap a fit to shop it.</p>`+FIT.map(([w,me,b,s,u,p])=>`<a class="fit" href="${esc(u)}" target="_blank" rel="noopener sponsored"><div class="pics"><figure><img src="${esc(me)}" alt="Ann wearing the ${esc(b)}" loading="lazy"><figcaption>${esc(w)}</figcaption></figure><figure><img src="${esc(p)}" alt="${esc(b)} on the Fashion Nova site" loading="lazy"><figcaption>On the site</figcaption></figure></div><div class="body"><div><b>${esc(b)}</b><span>${esc(s)}</span></div><i>Shop the fit</i></div></a>`).join("");
+h+=S.map(([t,n,items])=>`<h2 id="${id(t)}">${esc(t)}</h2><p class="note">${esc(n)}</p>`+items.map(([b,s,u])=>`<a class="item" href="${esc(u)}" target="_blank" rel="noopener sponsored"><div><b>${esc(b)}</b><span>${esc(s)}</span></div><i>Shop</i></a>`).join("")).join("");
+const L=[
+ ["Louis Vuitton Imagination","My favourite perfume, the one you all loved.","https://ca.louisvuitton.com/eng-ca/products/Imagination-nvprod7340011v/LP0476","Louis Vuitton"],
+ ["Chanel Coco Mademoiselle","The longevity is insane.","https://www.chanel.com/ca-en/fragrance/p/116520/coco-mademoiselle-eau-de-parfum-spray/","Chanel"],
+ ["Miss Dior","The prettiest perfume for the prettiest girl.","https://www.sephora.com/ca/en/product/miss-dior-eau-de-parfum-P525938","Sephora"],
+ ["Fenty Beauty Gloss Bomb","Too too pretty.","https://www.sephora.com/ca/en/product/gloss-bomb-universal-lip-luminizer-P67988453","Sephora"],
+ ["Huda Beauty Easy Bake setting powder","My setting powder.","https://www.sephora.com/ca/en/product/easy-bake-loose-baking-setting-powder-P433402","Sephora"]];
+h+=`<h2 id="luxury">Luxury</h2><p class="note">The little luxuries in a bottle.</p>`+L.map(([b,s,u,w])=>`<a class="item" href="${esc(u)}" target="_blank" rel="noopener"><div><b>${esc(b)}</b><span>${esc(s)}</span></div><i>${esc(w)}</i></a>`).join("");
+const O=[
+ ["Office Favorite herringbone trouser, charcoal","The name says it. My Monday pant.",FN("office-favorite-herringbone-trouser","charcoal"),IMG("trouser")],
+ ["Pretty and Polished cardigan, black","Throw it over anything and you look put together.",FN("pretty-and-polished-cardigan","black"),IMG("cardigan")],
+ ["Natalie wool coat, heather grey","The commute coat.",FN("natalie-wool-coat","heather-grey"),IMG("coat")],
+ ["Karasi cold shoulder sweater, chocolate","Soft, a little flirty, still office safe.",FN("karasi-cold-shoulder-sweater","chocolate"),IMG("sweater")],
+ ["Lindsay striped polo skirt set, brown","Preppy Friday energy.",FN("lindsay-striped-polo-long-sleeve-skirt-set","brown"),IMG("lindsay")],
+ ["Kiss Me sleeveless midi dress, red","For the holiday party.",FN("kiss-me-sleeveless-midi-dress","red"),IMG("kissme")]];
+h+=`<h2 id="office-outfits">Office outfits</h2><p class="note">My work fits are mostly Fashion Nova.</p>`+O.map(([b,s,u,p])=>`<a class="item" href="${esc(u)}" target="_blank" rel="noopener sponsored"><img class="thumb" src="${esc(p)}" alt="" loading="lazy"><div class="t"><b>${esc(b)}</b><span>${esc(s)}</span></div><i>Fashion Nova</i></a>`).join("");
+h+=`<p class="disc">As an Amazon Associate I earn from qualifying purchases. I am also a Fashion Nova ambassador and earn a commission on Fashion Nova links. Prices and stock are set by each store and can change.</p>`;
+document.getElementById("list").innerHTML=h;
+}
+</script>
+</body>
+</html>
