@@ -19,6 +19,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-
 .who{margin:0;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:var(--deep)}
 .top h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:clamp(40px,10vw,56px);line-height:1;margin:6px 0 8px}
 .top p.tag{margin:0 auto;max-width:32ch;color:var(--muted)}
+.top p.earn{margin:12px auto 0;max-width:40ch;font-size:13.5px;color:var(--ink)}
 main{max-width:560px;margin:0 auto;padding:6px max(4vw,14px) 40px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px;margin:0 -2px;position:sticky;top:0;background:var(--bg);z-index:2;scrollbar-width:none}
 .chips a{flex:none;font-size:13px;font-weight:600;color:var(--deep);text-decoration:none;background:#fffafb;border:1px solid var(--rose);border-radius:999px;padding:6px 13px}
@@ -63,6 +64,7 @@ h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:29px
   <p class="who">Annfluential</p>
   <h1>Shop my buys</h1>
   <p class="tag">Things I bought with my own money and actually use.</p>
+  <p class="earn">I may earn a small commission on anything you buy through the links on this page.</p>
 </header>
 <main id="list"></main>
 <script>
@@ -138,7 +140,7 @@ const O=[
  ["Lindsay striped polo skirt set, brown","Preppy Friday energy.",FN("lindsay-striped-polo-long-sleeve-skirt-set","brown"),IMG("lindsay")],
  ["Kiss Me sleeveless midi dress, red","For the holiday party.",FN("kiss-me-sleeveless-midi-dress","red"),IMG("kissme")]];
 h+=`<h2 id="office-outfits">Office outfits</h2><p class="note">My work fits are mostly Fashion Nova.</p>`+O.map(([b,s,u,p])=>`<a class="item" href="${esc(u)}" target="_blank" rel="noopener sponsored"><img class="thumb" src="${esc(p)}" alt="" loading="lazy"><div class="t"><b>${esc(b)}</b><span>${esc(s)}</span></div><i>Fashion Nova</i></a>`).join("");
-h+=`<p class="disc">As an Amazon Associate I earn from qualifying purchases. I am also a Fashion Nova ambassador and earn a commission on Fashion Nova links. Prices and stock are set by each store and can change.</p>`;
+h+=`<p class="disc">As an Amazon Associate I earn from qualifying purchases. I may also earn a small commission on purchases through my other links, including Fashion Nova and Rakuten. Prices and stock are set by each store and can change.</p>`;
 document.getElementById("list").innerHTML=h;
 }
 </script>
