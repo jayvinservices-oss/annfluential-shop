@@ -1,5 +1,6 @@
 const A = asin => "https://www.amazon.ca/dp/" + asin + "?tag=annjames07-20";
 const FN = (slug, color) => "https://www.fashionnova.com/en-ca/products/" + slug + "?" + (color ? "color=" + color + "&" : "") + "a=annfluential";
+const CDN = f => "https://cdn.shopify.com/s/files/1/0293/9277/" + (f.startsWith("products/") ? f : "files/" + f) + "?width=400";
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const id = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const link = (cls, url, inner) => `<a class="${cls}" href="${esc(url)}" target="_blank" rel="noopener sponsored">${inner}</a>`;
