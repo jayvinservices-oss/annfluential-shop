@@ -51,7 +51,7 @@ document.getElementById("list").innerHTML=chips([...S.map(x=>x[0]),"Luxury"])
  +S.map(section).join("")
  +head("Luxury","The little luxuries in a bottle.")+L.map(([b,s,u,w])=>row([b,s,u],w)).join("")
  +`<a class="turn" href="home.html">See my home and desk finds</a>`
- +`<p class="disc">As an Amazon Associate I earn from qualifying purchases. I may also earn a small commission on purchases through my other links, including Fashion Nova and Rakuten. Prices and stock are set by each store and can change.</p>`;
+ +`<p class="disc">As an Amazon Associate I earn from qualifying purchases. I may also earn a small commission on purchases through my other links, including Fashion Nova and Rakuten. Prices and stock are set by each store and can change.</p><p class="legal"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></p>`;
 const target=document.getElementById(location.hash.slice(1));
 if(target)target.scrollIntoView();
 }
