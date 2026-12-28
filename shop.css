@@ -60,3 +60,11 @@ h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:29px
 .fold summary::-webkit-details-marker{display:none}
 .fold summary:focus-visible{border-color:var(--deep);outline:none}
 .fold[open] summary{margin-bottom:12px}
+.turn.back{margin-top:14px;padding:11px}
+.door{display:grid;grid-template-columns:2fr 3fr;text-decoration:none;color:inherit;background:var(--card);border:1.5px solid var(--rose);border-radius:20px;overflow:hidden;margin-top:10px}
+.door:hover,.door:focus-visible{border-color:var(--deep);outline:none}
+.door img{display:block;width:100%;height:100%;aspect-ratio:3/4;object-fit:cover}
+.door div{align-self:center;padding:16px}
+.door b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;line-height:1.05}
+.door span{display:block;color:var(--muted);font-size:14px;margin-top:6px}
+.door i{display:inline-block;margin-top:12px;font-style:normal;font-weight:600;font-size:13.5px;color:#fff;background:var(--deep);border-radius:999px;padding:9px 16px}

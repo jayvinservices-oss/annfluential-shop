@@ -57,7 +57,7 @@ const S=[
   ["2027 weekly and monthly planner, floral","New year, new planner, every deadline in one place.",A("B0H9RNGYPJ")],
   ["Sol de Janeiro Brazilian Bum Bum Cream, 8.1 oz","The one to spend the gift card on.",A("B013XKHA4M")]]]
 ];
-document.getElementById("list").innerHTML=`<a class="turn" href="index.html">Back to my looks</a>`+chips(S.map(x=>x[0]))+S.map(section).join("")
+document.getElementById("list").innerHTML=`<a class="turn back" href="index.html">Back to all my favourites</a>`+chips(S.map(x=>x[0]))+S.map(section).join("")
  +`<p class="disc">As an Amazon Associate I earn from qualifying purchases. I may also earn a small commission on purchases through my other links, including Fashion Nova and Rakuten. Prices and stock are set by each store and can change.</p>`;
 const target=document.getElementById(location.hash.slice(1));
 if(target)target.scrollIntoView();
