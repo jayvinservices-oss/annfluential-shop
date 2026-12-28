@@ -54,7 +54,7 @@ const S=[
   ["Revlon One-Step Volumizer hot air brush","Blowout at home, before the 9 AM.",A("B01HZ5K8UE")],
   ["Satin heatless curling headband","Curls overnight, no heat damage.",A("B0C9TB6DNQ")]]]
 ];
-document.getElementById("list").innerHTML=`<a class="turn" href="index.html">Back to my looks</a>`+chips(S.map(x=>x[0]))+S.map(section).join("")
+document.getElementById("list").innerHTML=`<a class="turn back" href="index.html">Back to all my favourites</a>`+chips(S.map(x=>x[0]))+S.map(section).join("")
  +`<p class="disc">As an Amazon Associate I earn from qualifying purchases. I may also earn a small commission on purchases through my other links, including Fashion Nova and Rakuten. Prices and stock are set by each store and can change.</p>`;
 const target=document.getElementById(location.hash.slice(1));
 if(target)target.scrollIntoView();

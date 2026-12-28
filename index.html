@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Shop my looks · Annfluential</title>
-<meta name="description" content="Outfits from my own orders, sorted into vacation, party and night out, and work.">
-<meta property="og:title" content="Shop my looks · Annfluential">
-<meta property="og:description" content="Outfits from my own orders, sorted into vacation, party and night out, and work.">
+<title>Shop my favourites · Annfluential</title>
+<meta name="description" content="Beauty, perfume, outfits and home finds, all things I bought and use.">
+<meta property="og:title" content="Shop my favourites · Annfluential">
+<meta property="og:description" content="Beauty, perfume, outfits and home finds, all things I bought and use.">
 <meta property="og:image" content="fit/ann-monaco-burgundy-set.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -16,148 +16,14 @@
 <header class="top">
   <div class="mono" aria-hidden="true">A</div>
   <p class="who">Annfluential</p>
-  <h1>Shop my looks</h1>
-  <p class="tag">Outfits I ordered with my own money, sorted by where I wear them.</p>
+  <h1>Shop my favourites</h1>
+  <p class="tag">The beauty, the perfume, the outfits and the home finds I bought and actually use.</p>
   <p class="earn">I may earn a small commission on anything you buy through the links on this page.</p>
 </header>
 <main id="list"></main>
 <script src="shop.js"></script>
 <script>
 {
-// Fashion Nova pieces from Ann's own orders.
-// worn: [where, Ann's photo, name, line, link, product photo or nothing]; pieces and rest: [name, line, link, product photo], the first 8 show and the others fold; gone: [name, line, link], every size sold out when checked on 26 Dec 2026
-const LOOKS=[
- {title:"Vacation",note:"What I packed, and what I wore when I got there.",
-  worn:[
-   ["Monaco","fit/ann-monaco-burgundy-set.jpg","Odelia bodysuit maxi skirt set, burgundy","What I wore walking around Monaco.",FN("odelia-bodysuit-maxi-skirt-set","burgundy"),"fit/fn-odelia.jpg"],
-   ["Monaco","fit/ann-monaco-burgundy-bag.jpg","Places To Be patent shoulder bag, burgundy","The little bag that matched the whole Monaco look. Sold out right now.",FN("places-to-be-faux-patent-leather-shoulder-bag","burgundy"),"fit/fn-bag.jpg"],
-   ["Nice","fit/ann-nice-red-jumpsuit.jpg","Lara cut out jumpsuit, red","My promenade fit in Nice.",FN("lara-cut-out-jumpsuit","red"),"fit/fn-lara.jpg"],
-   ["Travel day","fit/ann-plane-fleece-set.jpg","On The Go fleece pant set, chocolate","My plane outfit. Comfy and still cute.",FN("on-the-go-fleece-pant-set","chocolate"),"fit/fn-fleece.jpg"],
-   ["Nice","fit/ann-nice-pink-swimsuit.jpg","Seas The Day O-ring swimsuit, hot pink","Beach day in Nice, with denim shorts over it.",FN("seas-the-day-o-ring-ruching-1-piece-swimsuit","hot-pink"),CDN("03-17-26_S3PM_31_HS1034_HotPink_ZSR_KJ_EO_19-52-14_4292_PXF.jpg")]],
-  rest:[
-   ["Pilar maxi dress","White",FN("pilar-maxi-dress","white"),CDN("4-7-25__463_Pilar_Maxi_Dress_White_JR.jpg")],
-   ["Classic And Fantastic maxi dress","Chartreuse",FN("classic-and-fantastic-maxi-dress","chartreuse"),CDN("5-05-25__383_Classic_And_Fantastic_Maxi_Dress_Chartreuse_JR.jpg")],
-   ["Cresida glitter hardware swimsuit","Blue",FN("cresida-glitter-hardware-1-piece-swimsuit","blue"),CDN("12-31-25_S1_19_ZDFNS2550_Blue_TK_MJ_10-51-27_5989_PXF_BH.jpg")],
-   ["Nora swimsuit set","Pink combo",FN("nora-1-piece-swimsuit-set","pink-combo"),CDN("05-14-24_S1_34_ZDWS000325_Pinkcombo_CZ_PC_13-59-15_75475_PXF.jpg")],
-   ["Summer Moves tassel tie kimono","Black",FN("summer-moves-tassel-tie-cover-up-kimono","black"),CDN("products/03-15-23Studio8_RM_AP_15-38-08_69_NMCU91_Black_10831_SG.jpg")],
-   ["Sleeker Than You striped maxi dress","Black",FN("sleeker-than-you-striped-maxi-dress","black"),CDN("11-17-25_S4_42_SBD524_Black_JG_PC_14-39-11_58987_SKS.jpg")],
-   ["Alessandra abstract denim mini dress","Medium wash",FN("alessandra-abstract-denim-mini-dress","medium-wash"),CDN("01-28-26_S6_40_B325DR3602_MediumWash_AE_RL_15-36-24_74064_BH_SKS.jpg")],
-   ["Good Times fringed jumpsuit","Charcoal",FN("good-times-fringed-jumpsuit","charcoal"),CDN("04-30-24_S2_7_SJ2220N_Charcoal_KJ_RL_12-33-27_18822_PXF.jpg")],
-   ["Clarence slingback wedges","Mine are mocha. They also come in black.",FN("clarence-novelty-slingback-wedges","black"),CDN("01-30-26_SL_21_NOTBENT_Black_ZSR_AB_11-41-56_FLATLAY_3168_PXF.jpg")],
-   ["Talk About It pleated skort","Black",FN("talk-about-it-pleated-skort","black"),CDN("products/04-13-23studio5_HY_PC_11-30-06_23_S1835_Black_13801_PXF.jpg")],
-   ["Second Skin halter top","Black",FN("second-skin-bra-pad-sleeveless-halter-top","black"),CDN("11-21-25_S4_43_2025LS008_Black_ZSR_TK_PC_15-18-03_64941_PXF_SG.jpg")],
-   ["Sweet And Sassy sunglasses","Red",FN("sweet-and-sassy-sunglasses","red"),CDN("04-22-24_S3_53_P21010CP_Red_TK_SS_13-31-48_31057_BH.jpg")],
-   ["Charlotte sweater pant set","Black, for travel days",FN("charlotte-sweater-pant-set","black"),CDN("11-14-24_S1_55_KCCM4051605P_Black_KS_SS_14-45-45_168271_PXF.jpg")],
-   ["Sweet Chaos sweater pant set","Black, for travel days",FN("sweet-chaos-sweater-pant-set","black"),CDN("10-02-24_S2_7_KDXM4052911_Greycombo_CXB_RL_15-25-09_12088_SL_SL_Black.jpg")],
-   ["Saint Baby tee pant set","Navy, for travel days",FN("saint-baby-tee-pant-set","navy"),CDN("04-29-25_S3_34_ZPK13527SET_Navy_KJ_IM_14-14-51_14803_PXF.jpg")],
-   ["Amelia velour pant set","Black, for travel days",FN("amelia-velour-pant-set","black"),CDN("01-14-25_S6_44_ISET370JISET370P_Black_KJ_DO_14-09-27_6636_PXF.jpg")],
-   ["Leanne ribbed pant set","Dark denim blue, for travel days",FN("leanne-ribbed-pant-set","dark-denim"),CDN("08-21-23Studio1_CC_PC_14-43-37_55_M5029D_DarkDenim_17641_SG.jpg")]],
-  gone:[
-   ["Aelin cut out jumpsuit","Olive",FN("aelin-cut-out-jumpsuit","olive")],
-   ["Lara cut out jumpsuit","Hot pink",FN("lara-cut-out-jumpsuit","hot-pink")],
-   ["Georgina cut out maxi dress","Orange",FN("georgina-cut-out-maxi-dress","orange")],
-   ["Mallorca Daydream backless jumpsuit","Black",FN("mallorca-daydream-backless-jumpsuit","black")],
-   ["Someone To You bandage jumpsuit","Chocolate",FN("someone-to-you-bandage-jumpsuit","chocolate")],
-   ["Chelsea faux suede romper","Stone",FN("chelsea-faux-suede-rompers","stone")],
-   ["No Witnesses camo halter mini dress","Chocolate combo",FN("no-witnesses-camo-halter-mini-dress","chocolate-combo")],
-   ["Kaia striped linen shirt","Pink combo",FN("kaia-tie-back-oversized-striped-linen-shirt","pink-combo")],
-   ["Fresh Season polka dot linen shirt","Blue combo",FN("fresh-season-polka-dot-linen-shirt","blue-combo")],
-   ["Silky Sand swimsuit","Turquoise",FN("silky-sand-1-piece-swimsuit","turquoise")],
-   ["Wendy fringe swimsuit","Burgundy",FN("wendy-fringe-cut-out-1-piece-swimsuit","burgundy")],
-   ["Sweet Life ruched swimsuit","Taupe",FN("sweet-life-ruched-1-piece-swimsuit","taupe")],
-   ["Cam metallic swimsuit","Purple",FN("cam-metallic-1-piece-swimsuit","purple")],
-   ["Don't Be Mistaken sunglasses","Black",FN("dont-be-mistaken-sunglasses","black")],
-   ["Shade Check cat eye sunglasses","Black",FN("shade-check-cat-eye-sunglasses","black")],
-   ["Virgo Vison sunglasses","Brown",FN("virgo-vison-sunglasses","brown")],
-   ["Fashion Guru sunglasses","Black",FN("fashion-guru-sunglasses","black")],
-   ["Miss Thang sunglasses","White",FN("miss-thang-sunglasses","white")],
-   ["Feeling The Vibes sunglasses","Nude",FN("feeling-the-vibes-sunglasses","nude")],
-   ["Tea At The Beverly sunglasses","Orange combo",FN("tea-at-the-beverly-sunglasses","orange-combo")],
-   ["More Bubbly sunglasses","Pink",FN("more-bubbly-sunglasses","pink")]]},
- {title:"Party and night out",note:"For the plans that start after dark.",
-  pieces:[
-   ["Kiss Me sleeveless midi dress, red","For the holiday party.",FN("kiss-me-sleeveless-midi-dress","red"),"fit/fn-kissme.jpg"],
-   ["Karasi cold shoulder sweater, chocolate","Soft and a little flirty. Works for dinner too.",FN("karasi-cold-shoulder-sweater","chocolate"),"fit/fn-sweater.jpg"]],
-  rest:[
-   ["Literally Just A Girl mini dress","Red, long sleeves and ruffles",FN("literally-just-a-girl-bow-bandage-micro-mini-dress","red"),CDN("11-24-25_S2_12_BD576_Red_CXB_RL_15-00-54_21856_PXF.jpg")],
-   ["Zina deep V draped midi dress","Black",FN("zina-deep-v-draped-midi-dress","black"),CDN("11-21-25_S6_14_D2566_Black_KJ_RL_15-15-18_16387_PXF_411a6391-31bc-483e-a4d2-170266e8dfed.jpg")],
-   ["Candice taffeta mini dress","Pink",FN("candice-taffeta-mini-dress","pink"),CDN("03-26-25_S5_26_25GWQ33_Pink_CZ_DO_13-16-25_9846_PXF.jpg")],
-   ["Valentina bandage midi dress","Brown",FN("valentina-bandage-midi-dress","brown"),CDN("07-05-24_S5_47_23GWF10216_Brown_AZ_AC_15-06-16_26583_PXF.jpg")],
-   ["Riley mesh mini dress","Plum",FN("riley-mesh-mini-dress","plum"),CDN("11-22-23Studio1_KT_PC_13-21-51_29_GW202350159_Plum_16594_BH_KP.jpg")],
-   ["Davina draped mesh mini dress","Black",FN("davina-draped-mesh-mini-dress","black"),CDN("09-09-25_S2_43_MDA1854FN_Black_KJ_JW_12-12-20_15789_CM-Adia_CM_WG_PXF.jpg")],
-   ["Piper wrap mini dress","Black",FN("piper-wrap-mini-dress","black"),CDN("08-29-23Studio3_TK_IM_15-06-48_69_JD48338L_Black_0873_CM.jpg")],
-   ["Natalie faux leather mini dress","Black",FN("natalie-faux-leather-mini-dress","black"),CDN("02-07-24_S3_50_75322_Black_RA_SS_14-51-22_11070_PXF_MH.jpg")],
-   ["Natalie faux leather mini dress","Brown",FN("natalie-faux-leather-mini-dress","brown"),CDN("02-06-24_S8_44_75322_Brown_TH_PC_14-41-12_44486_PXF.jpg")],
-   ["Nellie midi dress","White",FN("nellie-double-lined-midi-dress","white"),CDN("03-23-26_S4_16_77124_White_AB_EO_13-58-42_PLUS_24103_PXF.jpg")],
-   ["Margot bow midi dress","Navy combo",FN("margot-bow-midi-dress","navy-combo"),CDN("03-07-26_S1_35_D50613_Navycombo_ZSR_KJ_PC_12-36-39_16073_PXF.jpg")],
-   ["Nikki leopard jumpsuit","Brown combo",FN("nikki-leopard-jumpsuit","brown-combo"),CDN("02-20-25_S10_53_D5193A_Browncombo_LP_SS_13-52-22_3185_CM_PXF.jpg")],
-   ["Fur Baby fuzzy sweater top","Pink",FN("fur-baby-fuzzy-sweater-top","pink"),CDN("10-14-25_S7_2_LB2153_Pink_ZSR_MS_PC_12-40-04_13172_PXF.jpg")],
-   ["Fur Baby mini skater skirt","Pink",FN("fur-baby-mini-skater-skirt","pink"),CDN("B226SK0901_Pink_JR_V1.jpg")],
-   ["Kyla heels","Gold",FN("kyla-heels","gold"),CDN("09-17-24_S15_24_ARISU01_Gold_CZ_09-54-124586_PXF_ES.jpg")],
-   ["Nico patent heels","Black",FN("nico-patent-heels","black"),CDN("12-02-24_S15_42_ALIGN45_Black_CZ_10-17-58_1755_ES.jpg")],
-   ["Kitsy wrap up heels","Red",FN("kitsy-wrap-up-heels","red"),CDN("05-06-25_S15_51_KITSY22_Red_CZ_11-01-10_FLATLAY_12274_PXF.jpg")],
-   ["Pay No Mind heeled sandals","Hot pink",FN("pay-no-mind-heeled-sandals","hot-pink"),CDN("products/02-22-22Studio5_RT_09-49-07_7_TRINAFN_HotPink_0025_MH.jpg")],
-   ["Made With Love floral clutch","Nude combo",FN("made-with-love-floral-clutch","nude-combo"),CDN("07-03-25_S3_22_ZDFNA1314_Nudecombo_TK_AC_12-06-50_68191_PXF.jpg")],
-   ["Boho Babe belt","Black",FN("boho-babe-belt","black"),CDN("02-13-24_S3_4_HT101_Black_CB_SS_09-54-50_13515_PXF.jpg")]],
-  gone:[
-   ["Isla ruched draped maxi dress","Red",FN("isla-ruched-draped-maxi-dress","red")],
-   ["Angelica ruched midi dress","Black",FN("angelica-ruched-double-lined-midi-dress","black")],
-   ["Madilynn cowl neck mini dress","Olive",FN("madilynn-cowl-neck-mini-dress","olive")],
-   ["Burning Love mesh jumpsuit","Black",FN("burning-love-long-sleeve-mesh-jumpsuit","black")],
-   ["Ever Since Then velvet jumpsuit","Black",FN("ever-since-then-velvet-jumpsuit","black")],
-   ["Carolina ribbed catsuit","Black",FN("carolina-ribbed-plunge-neck-catsuit","black")],
-   ["That Good Feeling ombre bodystocking","Pink combo",FN("that-good-feeling-ombre-jumpsuit-bodystockings","pink-combo")],
-   ["Talking Crazy scarf satin top set","Green combo",FN("talking-crazy-printed-scarf-satin-top-set","green-combo")],
-   ["Irina corset top","Blue combo",FN("irina-corset-top","blue-combo")],
-   ["Soft Era cut out satin blouse","Raspberry",FN("soft-era-cut-out-satin-blouse","raspberry")],
-   ["Be My Lover two piece top","Black",FN("be-my-lover-two-piece-top","black")],
-   ["Stella double waistband mini skirt","Black",FN("stella-double-waistband-mini-skirt","black")],
-   ["Kimberly pleated skort set","Black",FN("kimberly-pleated-skort-set","black")],
-   ["Belle bow slingback pumps","Pink",FN("belle-bow-slingback-pumps","pink")],
-   ["Mila mini bag","Pink",FN("mila-mini-bag","pink")]]},
- {title:"Work",note:"My work fits are mostly Fashion Nova.",
-  pieces:[
-   ["Office Favorite herringbone trouser, charcoal","The name says it. My Monday pant.",FN("office-favorite-herringbone-trouser","charcoal"),"fit/fn-trouser.jpg"],
-   ["Pretty and Polished cardigan, black","Throw it over anything and you look put together.",FN("pretty-and-polished-cardigan","black"),"fit/fn-cardigan.jpg"],
-   ["Natalie wool coat, heather grey","The commute coat.",FN("natalie-wool-coat","heather-grey"),"fit/fn-coat.jpg"],
-   ["Lindsay striped polo skirt set, brown","Preppy Friday energy.",FN("lindsay-striped-polo-long-sleeve-skirt-set","brown"),"fit/fn-lindsay.jpg"]],
-  rest:[
-   ["Maddie ribbed legging set","Charcoal button shirt and leggings",FN("maddie-ribbed-legging-set","charcoal"),CDN("12-18-2024__072_Maddie_Ribbed_Legging_Set_JR.jpg")],
-   ["Soho Chic coat","Black",FN("soho-chic-coat","black"),CDN("products/09-27-22FallLayers_CE_10-12-21_LOOK_4_28462_EH_WG_MH.jpg")],
-   ["Easy Work Fit pant set","Charcoal pinstripe",FN("easy-work-fit-pant-set","charcoal"),CDN("V125MS0741_Charcoal_JR_V1.jpg")],
-   ["Cecilly twill barrel pant set","Green",FN("cecilly-twill-barrel-pant-set","green"),CDN("11-21-25_S5_45_V12507MS0125_Green_KK_DR_15-10-40_45626_SKS.jpg")],
-   ["Tied Up At Work plaid maxi skirt set","Black and white",FN("tied-up-at-work-plaid-maxi-skirt-set","black-white"),CDN("11-21-25_S5_37_81803SK_BlackWhite_ZSR_KK_DR_14-29-33_45459_CM.jpg")],
-   ["Charolette long sleeve midi dress","Navy",FN("charolette-long-sleeve-midi-dress","navy"),CDN("08-13-24_S1_27_YD4306N_Navy_KJ_DO_14-00-08_123440_PXF.jpg")],
-   ["Charolette long sleeve midi dress","Wine",FN("charolette-long-sleeve-midi-dress","wine"),CDN("08-12-24_S2_1_YD4306N_Black_CXB_RL_12-09-40_0093_SL_SL_SL_592e055a-f939-49b4-8eac-1144199b52d2.jpg")],
-   ["Make Things Right striped cardigan","Blue combo",FN("make-things-right-striped-cardigan","blue-combo"),CDN("09-15-25_S1_27_V12503SW1820_Bluecombo_ZSR_LB_AS_12-36-31_76880_PXF.jpg")],
-   ["First Serve belted top","Rust",FN("first-serve-shoulder-pads-belted-top","rust"),CDN("11-03-25_S7_22_V12505WT1518_Rust_KF_SS_13-00-36_66729_PXF_EH.jpg")],
-   ["Star Player satin shirt","Burgundy",FN("star-player-satin-shirt","burgundy"),CDN("10-03-25_S6_31_IT92853A_Burgundy_RA_MJ_13-19-51_172880_PXF.jpg")],
-   ["Jolie cozy fleece trench","Burgundy",FN("jolie-cozy-fleece-trench","burgundy"),CDN("HF25F370_Burgundy_JR_V1.jpg")],
-   ["Iris faux leather trench","Black",FN("iris-faux-leather-trench","black"),CDN("9-2-2024__015_Iris_Faux_Leather_Trench_Black_LA.jpg")],
-   ["Keep A Secret straight leg jeans","Dark wash",FN("keep-a-secret-high-rise-stretch-straight-leg-jeans","dark-wash"),CDN("09-02-25_S2_15_P32507JN3614_DarkWash_CXB_RL_14-58-10_74098_PXF.jpg")],
-   ["Every Move ombre wide leg jeans","Vintage wash",FN("every-move-ombre-tinted-wide-leg-jeans","vintage-wash"),CDN("04-30-26_S3_40_U1069_VintageWash_AE_PC_15-31-41_34483_PXF_SG.jpg")],
-   ["Hollywood ripped straight leg jeans","Black",FN("hollywood-ripped-low-waist-straight-leg-jeans","black"),CDN("B325JN3696_Black_JR_V1.jpg")],
-   ["Shining Star embellished jeans","Medium wash",FN("shining-star-embellished-straight-leg-jeans","medium-wash"),CDN("11-18-25_S1_22_P325JN3602_MediumWash_JZ_IM_14-27-18_1730_SKS.jpg")],
-   ["C'est La Vie skinny jeans","Light wash",FN("cest-la-vie-classic-stretch-skinny-jeans","light-wash"),CDN("SL1106_LightWash_JR_V2.jpg")],
-   ["Executive Meeting blue light glasses","Black",FN("executive-meeting-blue-light-glasses","black"),CDN("02-01-24_S6_46_S1185FN_Black_TK_AA_11-39-23_87596_PXF.jpg")],
-   ["On A New Level wide belt","Black",FN("on-a-new-level-wide-belt","black"),CDN("3-10-25__456_On_A_New_Level_Wide_Belt_Black_JR.jpg")]],
-  gone:[
-   ["Penelope tweed pant set","Black",FN("penelope-tweed-pant-set","black")],
-   ["Camille vest pant set","Wine",FN("camille-vest-pant-set","wine")],
-   ["Maddie square neck pant set","Olive",FN("maddie-square-neck-pant-set","olive")],
-   ["Effortless As Always wide leg pant set","Charcoal",FN("effortless-as-always-wide-leg-pant-set","charcoal")],
-   ["Choosing You wide leg pant set","Burgundy",FN("choosing-you-wide-leg-pant-set","burgundy")],
-   ["Effortless button up midi skirt set","Black",FN("effortless-button-up-midi-skirt-set","black")],
-   ["Morgan poplin shirt","Teal",FN("morgan-poplin-shirt","teal")],
-   ["Laurel zip front top","Periwinkle",FN("laurel-zip-front-top","periwinkle")],
-   ["Cowgirl Style faux suede shirt","Camel",FN("cowgirl-style-faux-suede-shirt","camel")],
-   ["Take A Chance flocked denim trench","Brown",FN("take-a-chance-flocked-denim-trench","brown")],
-   ["Harvest Bloom plaid shacket","Camel",FN("harvest-bloom-plaid-shacket","camel")],
-   ["Westley wide leg jeans","Medium wash",FN("westley-wide-leg-jeans","medium-wash")],
-   ["Love Lockdown ripped wide leg jeans","Medium wash",FN("love-lockdown-ripped-wide-leg-jeans","medium-wash")],
-   ["Keeping Things Fun blue light glasses","Pink",FN("keeping-things-fun-blue-light-glasses","pink")]]}
-];
-// Beauty finds for this page. Home, kitchen, desk, cat and wishlist items go in the S array in home.html.
 const S=[
  ["The beauty corner","Where the lipgloss collection lives.",[
   ["Crest 3D Whitestrips Gentle, 14 treatments","Part of my Sunday reset.",A("B0GFCMJH6G")],
@@ -176,21 +42,18 @@ const L=[
  ["Miss Dior","The prettiest perfume for the prettiest girl.","https://www.sephora.com/ca/en/product/miss-dior-eau-de-parfum-P525938","Sephora"],
  ["Fenty Beauty Gloss Bomb","Too too pretty.","https://www.sephora.com/ca/en/product/gloss-bomb-universal-lip-luminizer-P67988453","Sephora"],
  ["Huda Beauty Easy Bake setting powder","My setting powder.","https://www.sephora.com/ca/en/product/easy-bake-loose-baking-setting-powder-P433402","Sephora"]];
-// Links already shared to the old section names keep working.
-const MOVED={"#shop-my-fit":"#vacation","#office-outfits":"#work"};
+// Section links already shared for outfits and home finds go to their own pages.
+const LOOKS=["#vacation","#party-and-night-out","#work","#shop-my-fit","#office-outfits"];
 const HOME=["#the-cozy-corner","#the-apple-girl-desk","#the-home-that-runs-itself","#move-without-the-gym","#the-kitchen","#the-desk","#for-the-cats","#on-my-wishlist"];
+if(LOOKS.includes(location.hash))location.replace("looks.html"+location.hash);
 if(HOME.includes(location.hash))location.replace("home.html"+location.hash);
-const fold=(label,inner)=>`<details class="fold"><summary>${label}</summary>${inner}</details>`;
-const looks=({title,note,worn:w=[],pieces=[],rest=[],gone=[]})=>head(title,note)+w.map(worn).join("")
- +`<div class="grid">${[...pieces,...rest.slice(0,8-pieces.length)].map(piece).join("")}</div>`
- +fold(`See ${rest.length-(8-pieces.length)} more from my orders`,`<div class="grid">${rest.slice(8-pieces.length).map(piece).join("")}</div>`)
- +fold(`${gone.length} more from my orders, sold out for now`,gone.map(m=>row(m,"Check stock")).join(""));
-document.getElementById("list").innerHTML=chips([...LOOKS.map(l=>l.title),...S.map(x=>x[0]),"Luxury"])
- +LOOKS.map(looks).join("")+S.map(section).join("")
+document.getElementById("list").innerHTML=chips([...S.map(x=>x[0]),"Luxury"])
+ +`<a class="door" href="looks.html"><img src="fit/ann-nice-red-jumpsuit.jpg" alt="Ann in a red jumpsuit on the promenade in Nice"><div><b>Shop My Looks</b><span>My Fashion Nova outfits for vacation, night out and work.</span><i>See the outfits</i></div></a>`
+ +S.map(section).join("")
  +head("Luxury","The little luxuries in a bottle.")+L.map(([b,s,u,w])=>row([b,s,u],w)).join("")
- +`<a class="turn" href="home.html">See my TV, vacuum and desk finds</a>`
+ +`<a class="turn" href="home.html">See my home and desk finds</a>`
  +`<p class="disc">As an Amazon Associate I earn from qualifying purchases. I may also earn a small commission on purchases through my other links, including Fashion Nova and Rakuten. Prices and stock are set by each store and can change.</p>`;
-const target=document.getElementById((MOVED[location.hash]||location.hash).slice(1));
+const target=document.getElementById(location.hash.slice(1));
 if(target)target.scrollIntoView();
 }
 </script>
