@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The self-review prompt guide</title>
+<meta name="claude:search" content="A free guide of seven AI prompts that turn a year of work emails and chats into a self-review for year-end performance reviews, with a version for people without a work AI tool. Each prompt has a copy button and works in Copilot, Gemini, ChatGPT or Claude. It looks like an editorial magazine page with a paper receipt of a year's wins.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Courier+Prime&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#faf6ef,#17141a);--card:light-dark(#ffffff,#211d24);--ink:light-dark(#1b1a1f,#efe9df);--muted:light-dark(#5d5750,#b0a99d);--line:light-dark(#e6dccb,#352f38);--red:light-dark(#a3122b,#ef7186);--deep:#3a0d16}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6.4vw,64px)}h1 em,h2 em{color:var(--red);font-style:italic}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:8px}h3{font-size:25px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.hero{padding:clamp(32px,6vw,72px) 0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.by{font-size:14px;color:var(--muted);margin:0 0 14px}.lede{font-size:19px;max-width:40ch;margin:18px 0 0}
+.receipt{background:#fffdf8;color:#222;font:15px/1.55 "Courier Prime",monospace;padding:26px 24px 34px;transform:rotate(1.5deg);box-shadow:0 18px 40px rgba(40,20,20,.18);position:relative;max-width:380px;justify-self:center;width:100%;
+-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/16px 100%}
+.receipt .t{text-align:center;font-weight:700;letter-spacing:.04em}.receipt .r{display:flex;justify-content:space-between;gap:10px}.receipt hr{border:0;border-top:1px dashed #999;margin:10px 0}
+.receipt .tot{font-weight:700;font-size:16px}.receipt small{display:block;text-align:center;color:#777;margin-top:8px}
+.band{padding:clamp(30px,5vw,56px) 0;border-top:1px solid var(--line)}
+.red{background:var(--deep);color:#f7ece6;border:0}.red h2{color:#fff}.red .sub{color:#e7cfc8}
+.sub{color:var(--muted);max-width:68ch;margin:0 0 20px}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;list-style:none;padding:0;margin:0}
+.rules li{border-top:1px solid rgba(255,255,255,.35);padding-top:10px}.rules b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-size:23px}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}.tool b{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;display:block}
+.step{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;margin-top:8px}
+@media(max-width:820px){.step{grid-template-columns:minmax(0,1fr)}}
+.step .n{font-family:"Cormorant Garamond",Georgia,serif;font-size:60px;line-height:1;color:var(--red)}
+.p{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px}
+.p .h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.p .h strong{font-size:15px}.p q{display:block;quotes:none;font-size:16.5px;margin:8px 0 6px}
+.p .why{font-size:14px;color:var(--muted);margin:0}
+button{font:500 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--red);background:transparent;color:var(--red);cursor:pointer}
+button:hover{background:var(--red);color:#fff}button:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}.nav a{flex:none;font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:inherit;background:var(--card)}
+footer{padding:36px 0 48px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+a{color:inherit;text-decoration-color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <p class="by">A free guide from @annfluential</p>
+      <h1>Your inbox remembers the year <em>you forgot.</em></h1>
+      <p class="lede">Seven prompts I use to turn a year of emails and chats into a self-review that reads like a case for your next role. Works in Copilot, Gemini, ChatGPT or Claude.</p>
+    </div>
+    <div class="receipt" aria-label="Illustration: a receipt listing a year of work wins">
+      <div class="t">THE YEAR IN RECEIPTS</div><small>Jan 1 to today</small><hr>
+      <div class="r"><span>Q1 report, on time</span><span>1</span></div>
+      <div class="r"><span>Process fixed</span><span>1</span></div>
+      <div class="r"><span>"This saved me hours"</span><span>3</span></div>
+      <div class="r"><span>New hire trained</span><span>1</span></div>
+      <div class="r"><span>Deadline rescued</span><span>2</span></div>
+      <div class="r"><span>Wins I forgot</span><span>ADD</span></div>
+      <hr><div class="r tot"><span>TOTAL</span><span>1 strong review</span></div>
+      <small>Keep this receipt. You will need it.</small>
+    </div>
+  </header>
+  <nav class="nav" aria-label="Sections"><a href="#rules">Before you start</a><a href="#tools">Which tool</a><a href="#s1">1 Pull the receipts</a><a href="#s2">2 Add the numbers</a><a href="#s3">3 Write it</a><a href="#s4">4 Plan next year</a><a href="#noai">No work AI?</a></nav>
+</div>
+
+<section class="band red" id="rules"><div class="wrap">
+  <h2>Before you start</h2>
+  <p class="sub">The prompts are the easy part. These three rules are what keep you out of trouble.</p>
+  <ul class="rules">
+    <li><b>Use the AI your company approved</b>Work email belongs in the work tool. Never paste client, money or people details into a personal ChatGPT or Claude account.</li>
+    <li><b>AI drafts, you decide</b>It finds and drafts. You check every line, add the context only you know and take out anything sensitive.</li>
+    <li><b>Prove, don't invent</b>If a result or number isn't real, it doesn't go in. Your manager remembers more than you think.</li>
+  </ul>
+</div></section>
+
+<section class="band" id="tools"><div class="wrap">
+  <h2>Which tool, and where</h2>
+  <p class="sub">Pick the route that matches what your job gives you.</p>
+  <div class="tools">
+    <div class="tool"><b>Copilot</b>If your company has Microsoft 365 Copilot, open Copilot Chat on the work tab. It can look across your Outlook email, Teams chats and files.</div>
+    <div class="tool"><b>Gemini</b>If your company uses Google Workspace with Gemini, ask it in the Gmail side panel or the Gemini app with Workspace turned on.</div>
+    <div class="tool"><b>ChatGPT or Claude</b>No work AI? Use the 20-minute route at the bottom, then paste your own notes (no confidential details) into prompts 4 to 7.</div>
+  </div>
+</div></section>
+
+<section class="band" id="s1"><div class="wrap step">
+  <div><span class="n">1</span><h3>Pull the receipts</h3><p class="sub">Get everything you did onto one list before you try to sound impressive.</p></div>
+  <div id="g1"></div>
+</div></section>
+<section class="band" id="s2"><div class="wrap step">
+  <div><span class="n">2</span><h3>Add the numbers</h3><p class="sub">A win with a number gets remembered. A win without one gets skimmed.</p></div>
+  <div id="g2"></div>
+</div></section>
+<section class="band" id="s3"><div class="wrap step">
+  <div><span class="n">3</span><h3>Write it</h3><p class="sub">Paste your goals first, so every bullet answers what you were actually measured on.</p></div>
+  <div id="g3"></div>
+</div></section>
+<section class="band" id="s4"><div class="wrap step">
+  <div><span class="n">4</span><h3>Plan next year</h3><p class="sub">The review is also the opening for the next conversation. Walk in with it.</p></div>
+  <div id="g4"></div>
+</div></section>
+<section class="band" id="noai"><div class="wrap step">
+  <div><span class="n">+</span><h3>No work AI? The 20-minute route</h3><p class="sub">Scroll your sent folder for 20 minutes. Write one line per thing you shipped, fixed or helped with, in your notes app, with no names or confidential figures. Or skip the scrolling and let the AI interview you.</p></div>
+  <div id="g5"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b style="color:var(--ink)">Start your 2027 brag doc this Friday.</b> One line a week: what you did, and one number. Next December, this whole guide takes ten minutes.</p>
+  <p>Follow @annfluential for corporate life, decoded. This guide is general tips, not advice for your company; check your company's AI policy before you use any tool with work email.</p>
+</div></footer>
+
+<script>
+{
+const P=[
+[1,"Prompt 1 · The year, month by month","Search the emails, chats and meeting invites I sent or led between January 1 and today. Make a month-by-month list of every project, report or deliverable I worked on. For each one, give the date, what I delivered and who it was for. Leave out anything personal.","This is your raw list. Expect it to miss things; that is what prompts 2 and 3 are for."],
+[1,"Prompt 2 · The kudos folder you never made","Find every message this year where someone thanked me, praised my work or said something I did helped them. Quote the exact words, with who sent it and the date. Then tell me which project each one connects to.","Most of us forget these exist. Quoted thanks are the strongest proof in a review."],
+[1,"Prompt 3 · The work nobody assigned","Look for times this year when I fixed a problem, covered a gap, trained someone or answered the same question for others again and again. List the ones that were outside my usual role, with dates.","The invisible work is usually the work that shows you are ready for the next level."],
+[2,"Prompt 4 · Put a number on it","For each item on my list, tell me what number would prove it mattered: hours saved, deadlines met, errors caught, money saved or earned, people helped. If the number is in my emails, give it with where you found it. If not, write ADD NUMBER so I can fill it in myself.","Never let it guess a number. ADD NUMBER is your homework list."],
+[3,"Prompt 5 · The first draft","Here are my goals for this year: [paste your goals]. Using my list, write my self-review in first person. Under each goal, write 2 or 3 bullets in this order: the problem, what I did, the result with a number. Plain, confident words, no buzzwords, nothing I cannot prove.","Problem, action, result. It reads like someone who solves things, because you do."],
+[3,"Prompt 6 · The skip-level read","Read my draft as my manager's manager would. Which bullets are vague, where am I underselling myself, and what would someone at the next level expect to see that is missing? Suggest fixes, but do not invent results.","This is the one that turns a fine review into a strong one."],
+[4,"Prompt 7 · The ask","Based on this review, write 3 goals for next year that build the case for my next role, each with one way to measure it. Then write two sentences I can say in my review meeting to ask what it would take to get there.","Say the two sentences out loud before the meeting. Twice."],
+[5,"Bonus · Interview me","Interview me about my year at work, one question at a time. Ask about projects, problems I solved, people I helped and things I learned, going month by month. After 10 questions, turn my answers into a list of wins with a number for each, and flag where I still need to find the number.","Works in any ChatGPT, Claude or Gemini, because nothing from work gets pasted in. Then go to prompt 5."]];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+for(let g=1;g<=5;g++)document.getElementById("g"+g).innerHTML=P.map((p,i)=>p[0]!==g?"":`<div class="p"><div class="h"><strong>${esc(p[1])}</strong><button type="button" data-i="${i}">Copy prompt</button></div><q>${esc(p[2])}</q><p class="why">${esc(p[3])}</p></div>`).join("");
+document.addEventListener("click",async e=>{const b=e.target.closest("button[data-i]");if(!b)return;
+ try{await navigator.clipboard.writeText(P[b.dataset.i][2]);b.textContent="Copied"}catch(_){const r=document.createRange();r.selectNodeContents(b.closest(".p").querySelector("q"));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected, copy it"}
+ setTimeout(()=>b.textContent="Copy prompt",1800)});
+}
+</script>
+</body>
+</html>
