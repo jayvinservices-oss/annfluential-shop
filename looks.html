@@ -24,7 +24,7 @@
 <script>
 {
 // Fashion Nova pieces from Ann's own orders.
-// worn: [where, Ann's photo, name, line, link, product photo or nothing]; pieces and rest: [name, line, link, product photo], the first 8 show and the others fold; gone: [name, line, link], every size sold out when checked on 26 Dec 2026
+// worn: [where, Ann's photo, name, line, link, product photo or nothing]; pieces and rest: [name, line, link, product photo], the first 8 show and the others fold; gone: [name, line, link], every size sold out when last checked (1 Jan 2027)
 const LOOKS=[
  {title:"Vacation",note:"What I packed, and what I wore when I got there.",
   worn:[
@@ -36,7 +36,6 @@ const LOOKS=[
   rest:[
    ["Pilar maxi dress","White",FN("pilar-maxi-dress","white"),CDN("4-7-25__463_Pilar_Maxi_Dress_White_JR.jpg")],
    ["Classic And Fantastic maxi dress","Chartreuse",FN("classic-and-fantastic-maxi-dress","chartreuse"),CDN("5-05-25__383_Classic_And_Fantastic_Maxi_Dress_Chartreuse_JR.jpg")],
-   ["Cresida glitter hardware swimsuit","Blue",FN("cresida-glitter-hardware-1-piece-swimsuit","blue"),CDN("12-31-25_S1_19_ZDFNS2550_Blue_TK_MJ_10-51-27_5989_PXF_BH.jpg")],
    ["Nora swimsuit set","Pink combo",FN("nora-1-piece-swimsuit-set","pink-combo"),CDN("05-14-24_S1_34_ZDWS000325_Pinkcombo_CZ_PC_13-59-15_75475_PXF.jpg")],
    ["Summer Moves tassel tie kimono","Black",FN("summer-moves-tassel-tie-cover-up-kimono","black"),CDN("products/03-15-23Studio8_RM_AP_15-38-08_69_NMCU91_Black_10831_SG.jpg")],
    ["Sleeker Than You striped maxi dress","Black",FN("sleeker-than-you-striped-maxi-dress","black"),CDN("11-17-25_S4_42_SBD524_Black_JG_PC_14-39-11_58987_SKS.jpg")],
@@ -46,12 +45,14 @@ const LOOKS=[
    ["Talk About It pleated skort","Black",FN("talk-about-it-pleated-skort","black"),CDN("products/04-13-23studio5_HY_PC_11-30-06_23_S1835_Black_13801_PXF.jpg")],
    ["Second Skin halter top","Black",FN("second-skin-bra-pad-sleeveless-halter-top","black"),CDN("11-21-25_S4_43_2025LS008_Black_ZSR_TK_PC_15-18-03_64941_PXF_SG.jpg")],
    ["Sweet And Sassy sunglasses","Red",FN("sweet-and-sassy-sunglasses","red"),CDN("04-22-24_S3_53_P21010CP_Red_TK_SS_13-31-48_31057_BH.jpg")],
+   ["Feeling The Vibes sunglasses","Nude",FN("feeling-the-vibes-sunglasses","nude"),CDN("products/02-28-22Studio2_SN_RL11-38-15_14_M21292CP_Nude_8226_PB.jpg")],
    ["Charlotte sweater pant set","Black, for travel days",FN("charlotte-sweater-pant-set","black"),CDN("11-14-24_S1_55_KCCM4051605P_Black_KS_SS_14-45-45_168271_PXF.jpg")],
    ["Sweet Chaos sweater pant set","Black, for travel days",FN("sweet-chaos-sweater-pant-set","black"),CDN("10-02-24_S2_7_KDXM4052911_Greycombo_CXB_RL_15-25-09_12088_SL_SL_Black.jpg")],
    ["Saint Baby tee pant set","Navy, for travel days",FN("saint-baby-tee-pant-set","navy"),CDN("04-29-25_S3_34_ZPK13527SET_Navy_KJ_IM_14-14-51_14803_PXF.jpg")],
    ["Amelia velour pant set","Black, for travel days",FN("amelia-velour-pant-set","black"),CDN("01-14-25_S6_44_ISET370JISET370P_Black_KJ_DO_14-09-27_6636_PXF.jpg")],
    ["Leanne ribbed pant set","Dark denim blue, for travel days",FN("leanne-ribbed-pant-set","dark-denim"),CDN("08-21-23Studio1_CC_PC_14-43-37_55_M5029D_DarkDenim_17641_SG.jpg")]],
   gone:[
+   ["Cresida glitter hardware swimsuit","Blue",FN("cresida-glitter-hardware-1-piece-swimsuit","blue")],
    ["Aelin cut out jumpsuit","Olive",FN("aelin-cut-out-jumpsuit","olive")],
    ["Lara cut out jumpsuit","Hot pink",FN("lara-cut-out-jumpsuit","hot-pink")],
    ["Georgina cut out maxi dress","Orange",FN("georgina-cut-out-maxi-dress","orange")],
@@ -70,7 +71,6 @@ const LOOKS=[
    ["Virgo Vison sunglasses","Brown",FN("virgo-vison-sunglasses","brown")],
    ["Fashion Guru sunglasses","Black",FN("fashion-guru-sunglasses","black")],
    ["Miss Thang sunglasses","White",FN("miss-thang-sunglasses","white")],
-   ["Feeling The Vibes sunglasses","Nude",FN("feeling-the-vibes-sunglasses","nude")],
    ["Tea At The Beverly sunglasses","Orange combo",FN("tea-at-the-beverly-sunglasses","orange-combo")],
    ["More Bubbly sunglasses","Pink",FN("more-bubbly-sunglasses","pink")]]},
  {title:"Party and night out",note:"For the plans that start after dark.",
@@ -121,6 +121,7 @@ const LOOKS=[
    ["Natalie wool coat, heather grey","The commute coat.",FN("natalie-wool-coat","heather-grey"),"fit/fn-coat.jpg"],
    ["Lindsay striped polo skirt set, brown","Preppy Friday energy.",FN("lindsay-striped-polo-long-sleeve-skirt-set","brown"),"fit/fn-lindsay.jpg"]],
   rest:[
+   ["Penelope tweed pant set","Black",FN("penelope-tweed-pant-set","black"),CDN("09-08-25_S1_64_PJ70154FNS_Black_KJ_PC_20-28-05_75611_PXF.jpg")],
    ["Maddie ribbed legging set","Charcoal button shirt and leggings",FN("maddie-ribbed-legging-set","charcoal"),CDN("12-18-2024__072_Maddie_Ribbed_Legging_Set_JR.jpg")],
    ["Soho Chic coat","Black",FN("soho-chic-coat","black"),CDN("products/09-27-22FallLayers_CE_10-12-21_LOOK_4_28462_EH_WG_MH.jpg")],
    ["Easy Work Fit pant set","Charcoal pinstripe",FN("easy-work-fit-pant-set","charcoal"),CDN("V125MS0741_Charcoal_JR_V1.jpg")],
@@ -141,7 +142,6 @@ const LOOKS=[
    ["Executive Meeting blue light glasses","Black",FN("executive-meeting-blue-light-glasses","black"),CDN("02-01-24_S6_46_S1185FN_Black_TK_AA_11-39-23_87596_PXF.jpg")],
    ["On A New Level wide belt","Black",FN("on-a-new-level-wide-belt","black"),CDN("3-10-25__456_On_A_New_Level_Wide_Belt_Black_JR.jpg")]],
   gone:[
-   ["Penelope tweed pant set","Black",FN("penelope-tweed-pant-set","black")],
    ["Camille vest pant set","Wine",FN("camille-vest-pant-set","wine")],
    ["Maddie square neck pant set","Olive",FN("maddie-square-neck-pant-set","olive")],
    ["Effortless As Always wide leg pant set","Charcoal",FN("effortless-as-always-wide-leg-pant-set","charcoal")],
